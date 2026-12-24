@@ -1,0 +1,995 @@
+{
+ "name": "Pedichat - Publicaciones",
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Chihuahua"
+ },
+ "nodes": [
+  {
+   "id": "cada-dia-8-am",
+   "name": "Cada dia 8 am",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "0 8 * * *"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "probar-a-mano",
+   "name": "Probar a mano",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    200
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "ajustes",
+   "name": "Ajustes",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    100
+   ],
+   "parameters": {
+    "jsCode": "// PUBLICAR: false = modo prueba (nunca publica). true = publica de verdad.\n// FECHA_PRUEBA: solo aplica con \"Probar a mano\". Ejemplo: '2027-01-06'\nconst PUBLICAR = false;\nconst FECHA_PRUEBA = '2026-12-31';\nconst CHAT = 'PON_AQUI_TU_CHAT';\nconst manual = $('Probar a mano').isExecuted;\nconst hoy = $now.setZone('America/Chihuahua').toFormat('yyyy-MM-dd');\nreturn [{json:{publicar: PUBLICAR && !manual, manual, chat: CHAT, fecha: manual ? FECHA_PRUEBA : hoy}}];"
+   }
+  },
+  {
+   "id": "post-del-dia",
+   "name": "Post del dia",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    100
+   ],
+   "parameters": {
+    "jsCode": "const POSTS = [\n {\n  \"fecha\": \"2026-12-31\",\n  \"titulo\": \"Año Nuevo\",\n  \"imagenes\": [\n   \"00-ano-nuevo\"\n  ],\n  \"copy\": \"Se acaba el 2026 y queremos darte las gracias por vender con nosotros. 🎆\\n\\nQue el 2027 te traiga clientes nuevos, ventas cerradas y muchos “ya te hice mi pedido”.\\n\\n¡Feliz año nuevo de parte de todo el equipo de Pedichat! 🧡\\n\\n#Pedichat #FelizAñoNuevo #NegociosMexicanos #Emprendedores #Pymes\"\n },\n {\n  \"fecha\": \"2027-01-04\",\n  \"titulo\": \"1. Precios uno por uno\",\n  \"imagenes\": [\n   \"01-precio\"\n  ],\n  \"copy\": \"¿Cuántas veces contestaste “¿precio?” esta semana?\\n\\nPon tus productos con foto y precio en un solo link. Tu cliente lo abre, arma su pedido y te llega listo a WhatsApp.\\n\\nCrea tu tienda gratis. Link en la bio 👆\\n\\n#Pedichat #VentasPorWhatsApp #NegociosMexicanos #Emprendedores #CatalogoDigital\"\n },\n {\n  \"fecha\": \"2027-01-06\",\n  \"titulo\": \"2. Tu tienda en tres pasos\",\n  \"imagenes\": [\n   \"02a-tres-pasos\",\n   \"02b-crea\",\n   \"02c-sube\",\n   \"02d-comparte\"\n  ],\n  \"copy\": \"Así de fácil:\\n\\n1. Crea tu tienda con tu nombre y tu WhatsApp.\\n2. Sube tus productos con foto desde el celular.\\n3. Comparte tu link y recibe pedidos.\\n\\nSin tarjeta y sin diseñador. ¿Qué venderías primero? Cuéntanos en comentarios 👇\\n\\n#Pedichat #TiendaEnLinea #VentasPorWhatsApp #Emprendedores #NegociosMexicanos\"\n },\n {\n  \"fecha\": \"2027-01-08\",\n  \"titulo\": \"3. Fruterías\",\n  \"imagenes\": [\n   \"03-fruteria\"\n  ],\n  \"copy\": \"“Me das medio kilo de aguacate, uno de jitomate y... ¿a cómo está el limón?”\\n\\nCon Pedichat vendes por kilo o por pieza. Tu cliente ve el precio del día, elige cuánto quiere y el total se suma solo.\\n\\n¿Conoces una frutería que lo necesite? Etiquétala 🥑\\n\\n#Pedichat #Fruteria #VentasPorWhatsApp #NegocioLocal #NegociosMexicanos\"\n },\n {\n  \"fecha\": \"2027-01-11\",\n  \"titulo\": \"4. El pedido incompleto\",\n  \"imagenes\": [\n   \"04-pedido-completo\"\n  ],\n  \"copy\": \"Veinte mensajes para cerrar una venta cansan a cualquiera.\\n\\nCon Pedichat el pedido te llega completo: productos, tallas, total y datos de entrega. Tú nada más confirmas.\\n\\nPruébalo gratis. Link en la bio 👆\\n\\n#Pedichat #VentasPorWhatsApp #VenderEnLinea #Emprendedores #NegociosMexicanos\"\n },\n {\n  \"fecha\": \"2027-01-13\",\n  \"titulo\": \"5. Sube tus productos desde Excel\",\n  \"imagenes\": [\n   \"05-excel\"\n  ],\n  \"copy\": \"¿Tienes tus productos en Excel? No los captures otra vez.\\n\\nSube tu archivo a Pedichat y tus productos quedan en tu tienda. Y si te piden catálogo en PDF, lo descargas gratis con tu link y tu código QR.\\n\\nGuarda este post para cuando actualices precios 📌\\n\\n#Pedichat #CatalogoDigital #Excel #Pymes #VentasPorWhatsApp\"\n },\n {\n  \"fecha\": \"2027-01-15\",\n  \"titulo\": \"6. Boutiques\",\n  \"imagenes\": [\n   \"06-boutique\"\n  ],\n  \"copy\": \"Las historias se borran en 24 horas. Tu catálogo no tiene por qué.\\n\\nSube tu ropa con foto, talla y precio, y pon el mismo link en Instagram, Facebook, TikTok y WhatsApp.\\n\\nEntra a la tienda de ejemplo y arma un pedido de prueba. Link en la bio 👗\\n\\n#Pedichat #Boutique #ModaMexicana #VentasPorWhatsApp #Emprendedores\"\n },\n {\n  \"fecha\": \"2027-01-18\",\n  \"titulo\": \"7. Comisiones\",\n  \"imagenes\": [\n   \"07-comision\"\n  ],\n  \"copy\": \"Lo que vendes es tuyo.\\n\\nPedichat no cobra comisión por venta. Empiezas con el plan gratis, de hasta 15 productos, y si creces pagas una mensualidad fija.\\n\\nSi cobras con tarjeta, aplica la comisión de Mercado Pago.\\n\\nAbre tu tienda gratis. Link en la bio 👆\\n\\n#Pedichat #SinComisiones #NegociosMexicanos #Pymes #VentasPorWhatsApp\"\n },\n {\n  \"fecha\": \"2027-01-20\",\n  \"titulo\": \"8. QR en tu local\",\n  \"imagenes\": [\n   \"08-qr\"\n  ],\n  \"copy\": \"Tu QR puede hacer más que abrir una foto del menú.\\n\\nEn Pedichat imprimes gratis tu cartel, tu cliente lo escanea, elige y te manda su pedido.\\n\\nPégalo en la mesa, en el mostrador o en la puerta. ¿Dónde lo pondrías tú? 👇\\n\\n#Pedichat #CodigoQR #MenuDigital #NegocioLocal #Emprendedores\"\n },\n {\n  \"fecha\": \"2027-01-22\",\n  \"titulo\": \"9. Comida casera y antojitos\",\n  \"imagenes\": [\n   \"09-comida\"\n  ],\n  \"copy\": \"¿Vendes comida corrida, elotes o postres por encargo?\\n\\nPon tu menú con tamaños, ingredientes y extras. Tu cliente elige y tú recibes el pedido claro, sin andar adivinando si era con todo o sin cebolla.\\n\\nEtiqueta a quien hace la mejor comida de tu colonia 🌽\\n\\n#Pedichat #ComidaCasera #Antojitos #MenuDigital #VentasPorWhatsApp\"\n },\n {\n  \"fecha\": \"2027-01-25\",\n  \"titulo\": \"10. ¿Me pasas tu cuenta?\",\n  \"imagenes\": [\n   \"10-clabe\"\n  ],\n  \"copy\": \"Buscar la CLABE, copiarla, mandarla y volverla a mandar.\\n\\nEn Pedichat tu CLABE aparece sola al terminar el pedido. Y con el plan Pro también cobras con tarjeta y en OXXO.\\n\\nConfigúralo una vez y olvídate. Link en la bio 👆\\n\\n#Pedichat #CobraFacil #VentasPorWhatsApp #Pymes #NegociosMexicanos\"\n },\n {\n  \"fecha\": \"2027-01-27\",\n  \"titulo\": \"11. Citas y clases\",\n  \"imagenes\": [\n   \"11-citas\"\n  ],\n  \"copy\": \"Pedichat no es solo para productos.\\n\\nSi das clases, cortas el pelo, pones uñas o atiendes consultas, tus clientes ven tus horarios libres y apartan su lugar.\\n\\nLa agenda viene en el plan gratis. ¿A qué te dedicas? Te leemos 👇\\n\\n#Pedichat #CitasEnLinea #Barberia #Uñas #Emprendedores\"\n },\n {\n  \"fecha\": \"2027-01-29\",\n  \"titulo\": \"12. Tu giro\",\n  \"imagenes\": [\n   \"12-tu-giro\"\n  ],\n  \"copy\": \"Carnicerías, florerías, ferreterías, papelerías, joyerías, veterinarias...\\n\\nSi vendes por WhatsApp, Pedichat te sirve. Hay una guía para cada giro en pedichat.mx.\\n\\nEscribe el tuyo en comentarios y te decimos cómo quedaría tu tienda 👇\\n\\n#Pedichat #NegociosMexicanos #NegocioLocal #VentasPorWhatsApp #Pymes\"\n }\n];\nconst a = $input.first().json;\nconst p = POSTS.find(x => x.fecha === a.fecha);\nif (!p) return []; // hoy no toca publicar\nreturn [{json:{...a, ...p, carrusel: p.imagenes.length > 1, urls: p.imagenes.map(i => 'https://raw.githubusercontent.com/gilbberto/pedichat-redes/main/' + i + '.jpg')}}];"
+   }
+  },
+  {
+   "id": "una-por-imagen",
+   "name": "Una por imagen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    100
+   ],
+   "parameters": {
+    "jsCode": "const p = $('Post del dia').first().json;\nreturn p.urls.map((url,i) => ({json:{url, n:i+1, total:p.urls.length}}));"
+   }
+  },
+  {
+   "id": "mandar-imagen-a-telegram",
+   "name": "Mandar imagen a Telegram",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    880,
+    100
+   ],
+   "parameters": {
+    "operation": "sendPhoto",
+    "chatId": "={{ $('Ajustes').first().json.chat }}",
+    "file": "={{ $json.url }}",
+    "additionalFields": {
+     "caption": "={{ $json.total > 1 ? 'Lámina ' + $json.n + ' de ' + $json.total : '' }}"
+    }
+   },
+   "credentials": {
+    "telegramApi": {
+     "id": "tICfT7kZRa5CbNf4",
+     "name": "Telegram account"
+    }
+   }
+  },
+  {
+   "id": "pedir-aprobacion",
+   "name": "Pedir aprobacion",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    1100,
+    100
+   ],
+   "parameters": {
+    "operation": "sendAndWait",
+    "chatId": "={{ $('Ajustes').first().json.chat }}",
+    "message": "={{ ($('Post del dia').first().json.publicar ? '' : '🧪 PRUEBA, no se publica nada\\n\\n') + 'Pedichat · ' + $('Post del dia').first().json.titulo + '\\nSale el ' + $('Post del dia').first().json.fecha + ' a las 9:00 am\\n\\n' + $('Post del dia').first().json.copy }}",
+    "approvalOptions": {
+     "values": {
+      "approvalType": "double",
+      "approveLabel": "✅ Aprobar",
+      "disapproveLabel": "❌ Rechazar"
+     }
+    },
+    "options": {
+     "limitWaitTime": {
+      "values": {
+       "limitType": "afterTimeInterval",
+       "resumeAmount": 14,
+       "resumeUnit": "hours"
+      }
+     },
+     "appendAttribution": false
+    }
+   },
+   "executeOnce": true,
+   "webhookId": "pedichat-aprobacion",
+   "credentials": {
+    "telegramApi": {
+     "id": "tICfT7kZRa5CbNf4",
+     "name": "Telegram account"
+    }
+   }
+  },
+  {
+   "id": "aprobado",
+   "name": "Aprobado",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1320,
+    100
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "a",
+       "leftValue": "={{ $json.data?.approved === true }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "es-de-verdad",
+   "name": "Es de verdad",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1540,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "a",
+       "leftValue": "={{ $('Post del dia').first().json.publicar === true }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "avisar-rechazo",
+   "name": "Avisar rechazo",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    1540,
+    260
+   ],
+   "parameters": {
+    "chatId": "={{ $('Ajustes').first().json.chat }}",
+    "text": "={{ $json.data ? '❌ Rechazado. No se publicó nada.' : '⏰ No contestaste, así que no se publicó nada.' }}",
+    "additionalFields": {
+     "appendAttribution": false
+    }
+   },
+   "credentials": {
+    "telegramApi": {
+     "id": "tICfT7kZRa5CbNf4",
+     "name": "Telegram account"
+    }
+   }
+  },
+  {
+   "id": "avisar-prueba",
+   "name": "Avisar prueba",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    1760,
+    160
+   ],
+   "parameters": {
+    "chatId": "={{ $('Ajustes').first().json.chat }}",
+    "text": "✅ Aprobado. Era una prueba: no se publicó nada.",
+    "additionalFields": {
+     "appendAttribution": false
+    }
+   },
+   "credentials": {
+    "telegramApi": {
+     "id": "tICfT7kZRa5CbNf4",
+     "name": "Telegram account"
+    }
+   }
+  },
+  {
+   "id": "esperar-a-las-9",
+   "name": "Esperar a las 9",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    -60
+   ],
+   "parameters": {
+    "resume": "specificTime",
+    "dateTime": "={{ DateTime.fromISO($('Post del dia').first().json.fecha + 'T09:00:00', {zone:'America/Chihuahua'}).toISO() }}"
+   },
+   "webhookId": "pedichat-espera"
+  },
+  {
+   "id": "cuenta-de-instagram",
+   "name": "Cuenta de Instagram",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1980,
+    -60
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://graph.facebook.com/v23.0/1402318056287108",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "fields",
+       "value": "instagram_business_account"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "imagenes-para-ig",
+   "name": "Imagenes para IG",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2200,
+    -60
+   ],
+   "parameters": {
+    "jsCode": "const p = $('Post del dia').first().json;\nconst ig = $input.first().json.instagram_business_account?.id || 'sin-cuenta';\nreturn p.urls.map(url => ({json:{ig, url, caption: p.carrusel ? '' : p.copy, carrusel: String(p.carrusel)}}));"
+   }
+  },
+  {
+   "id": "ig-subir-imagen",
+   "name": "IG subir imagen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    2420,
+    -60
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v23.0/{{ $json.ig }}/media",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "image_url",
+       "value": "={{ $json.url }}"
+      },
+      {
+       "name": "caption",
+       "value": "={{ $json.caption }}"
+      },
+      {
+       "name": "is_carousel_item",
+       "value": "={{ $json.carrusel }}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "esperar-a-meta",
+   "name": "Esperar a Meta",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    2640,
+    -60
+   ],
+   "parameters": {
+    "resume": "timeInterval",
+    "amount": 30,
+    "unit": "seconds"
+   },
+   "webhookId": "pedichat-espera-meta"
+  },
+  {
+   "id": "juntar-ig",
+   "name": "Juntar IG",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2860,
+    -60
+   ],
+   "parameters": {
+    "jsCode": "const p = $('Post del dia').first().json;\nconst ig = $('Imagenes para IG').first().json.ig;\nconst ids = $input.all().map(i => i.json.id);\nconst ok = ids.every(Boolean);\nreturn [{json:{ig, ok, carrusel: p.carrusel, copy: p.copy, children: ids.join(','), creation_id: ids[0] || '', error: ok ? '' : JSON.stringify($input.all().map(i => i.json.error || i.json)).slice(0,300)}}];"
+   }
+  },
+  {
+   "id": "es-carrusel-ig",
+   "name": "Es carrusel IG",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    3080,
+    -60
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "a",
+       "leftValue": "={{ $json.carrusel && $json.ok }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "ig-armar-carrusel",
+   "name": "IG armar carrusel",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3300,
+    -160
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v23.0/{{ $json.ig }}/media",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "media_type",
+       "value": "CAROUSEL"
+      },
+      {
+       "name": "children",
+       "value": "={{ $json.children }}"
+      },
+      {
+       "name": "caption",
+       "value": "={{ $json.copy }}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "esperar-carrusel",
+   "name": "Esperar carrusel",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    3520,
+    -160
+   ],
+   "parameters": {
+    "resume": "timeInterval",
+    "amount": 15,
+    "unit": "seconds"
+   },
+   "webhookId": "pedichat-espera-carrusel"
+  },
+  {
+   "id": "ig-publicar",
+   "name": "IG publicar",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3740,
+    -60
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "=https://graph.facebook.com/v23.0/{{ $('Juntar IG').first().json.ig }}/media_publish",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "creation_id",
+       "value": "={{ $('Juntar IG').first().json.carrusel ? $json.id : $json.creation_id }}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "ig-link",
+   "name": "IG link",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    3960,
+    -60
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "=https://graph.facebook.com/v23.0/{{ $json.id || 'sin-publicar' }}",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "fields",
+       "value": "permalink"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "imagenes-para-fb",
+   "name": "Imagenes para FB",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4180,
+    -60
+   ],
+   "parameters": {
+    "jsCode": "const p = $('Post del dia').first().json;\nreturn p.urls.map(url => ({json:{url, message: p.carrusel ? '' : p.copy, published: String(!p.carrusel)}}));"
+   }
+  },
+  {
+   "id": "fb-subir-imagen",
+   "name": "FB subir imagen",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    4400,
+    -60
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v23.0/1402318056287108/photos",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "url",
+       "value": "={{ $json.url }}"
+      },
+      {
+       "name": "message",
+       "value": "={{ $json.message }}"
+      },
+      {
+       "name": "published",
+       "value": "={{ $json.published }}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "juntar-fb",
+   "name": "Juntar FB",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4620,
+    -60
+   ],
+   "parameters": {
+    "jsCode": "const p = $('Post del dia').first().json;\nconst r = $input.all().map(i => i.json);\nconst ok = r.every(x => x.id);\nreturn [{json:{ok, armar: p.carrusel && ok, copy: p.copy, media: JSON.stringify(r.map(x => ({media_fbid: x.id}))), post_id: r[0].post_id || '', error: ok ? '' : JSON.stringify(r).slice(0,300)}}];"
+   }
+  },
+  {
+   "id": "es-carrusel-fb",
+   "name": "Es carrusel FB",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    4840,
+    -60
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "id": "a",
+       "leftValue": "={{ $json.armar }}",
+       "rightValue": "",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "fb-publicar-carrusel",
+   "name": "FB publicar carrusel",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    5060,
+    -160
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://graph.facebook.com/v23.0/1402318056287108/feed",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendBody": true,
+    "contentType": "form-urlencoded",
+    "bodyParameters": {
+     "parameters": [
+      {
+       "name": "message",
+       "value": "={{ $json.copy }}"
+      },
+      {
+       "name": "attached_media",
+       "value": "={{ $json.media }}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "resumen",
+   "name": "Resumen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    5280,
+    -60
+   ],
+   "parameters": {
+    "jsCode": "const igId = $('IG publicar').first().json.id;\nconst link = $('IG link').first().json.permalink;\nconst j = $input.first().json;\nconst fbId = j.post_id || ($('FB publicar carrusel').isExecuted ? j.id : '');\nconst err = x => { const e = x?.error; return e ? String(e.message || e.description || JSON.stringify(e)).slice(0,300) : 'sin detalle'; };\nconst ig = igId ? '✅ Instagram: ' + (link || 'publicado') : '⚠️ Instagram falló: ' + ($('Juntar IG').first().json.error || err($('IG publicar').first().json));\nconst fb = fbId ? '✅ Facebook: https://www.facebook.com/' + fbId : '⚠️ Facebook falló: ' + (typeof j.error === 'string' ? j.error : err(j));\nreturn [{json:{texto: ig + '\\n' + fb}}];"
+   }
+  },
+  {
+   "id": "avisar-resultado",
+   "name": "Avisar resultado",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    5500,
+    -60
+   ],
+   "parameters": {
+    "chatId": "={{ $('Ajustes').first().json.chat }}",
+    "text": "={{ $json.texto }}",
+    "additionalFields": {
+     "appendAttribution": false,
+     "parse_mode": "HTML"
+    }
+   },
+   "credentials": {
+    "telegramApi": {
+     "id": "tICfT7kZRa5CbNf4",
+     "name": "Telegram account"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Cada dia 8 am": {
+   "main": [
+    [
+     {
+      "node": "Ajustes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Probar a mano": {
+   "main": [
+    [
+     {
+      "node": "Ajustes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Ajustes": {
+   "main": [
+    [
+     {
+      "node": "Post del dia",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Post del dia": {
+   "main": [
+    [
+     {
+      "node": "Una por imagen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Una por imagen": {
+   "main": [
+    [
+     {
+      "node": "Mandar imagen a Telegram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mandar imagen a Telegram": {
+   "main": [
+    [
+     {
+      "node": "Pedir aprobacion",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pedir aprobacion": {
+   "main": [
+    [
+     {
+      "node": "Aprobado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Aprobado": {
+   "main": [
+    [
+     {
+      "node": "Es de verdad",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Avisar rechazo",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Es de verdad": {
+   "main": [
+    [
+     {
+      "node": "Esperar a las 9",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Avisar prueba",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar a las 9": {
+   "main": [
+    [
+     {
+      "node": "Cuenta de Instagram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cuenta de Instagram": {
+   "main": [
+    [
+     {
+      "node": "Imagenes para IG",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Imagenes para IG": {
+   "main": [
+    [
+     {
+      "node": "IG subir imagen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG subir imagen": {
+   "main": [
+    [
+     {
+      "node": "Esperar a Meta",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar a Meta": {
+   "main": [
+    [
+     {
+      "node": "Juntar IG",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Juntar IG": {
+   "main": [
+    [
+     {
+      "node": "Es carrusel IG",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Es carrusel IG": {
+   "main": [
+    [
+     {
+      "node": "IG armar carrusel",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "IG publicar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG armar carrusel": {
+   "main": [
+    [
+     {
+      "node": "Esperar carrusel",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar carrusel": {
+   "main": [
+    [
+     {
+      "node": "IG publicar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG publicar": {
+   "main": [
+    [
+     {
+      "node": "IG link",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IG link": {
+   "main": [
+    [
+     {
+      "node": "Imagenes para FB",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Imagenes para FB": {
+   "main": [
+    [
+     {
+      "node": "FB subir imagen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "FB subir imagen": {
+   "main": [
+    [
+     {
+      "node": "Juntar FB",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Juntar FB": {
+   "main": [
+    [
+     {
+      "node": "Es carrusel FB",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Es carrusel FB": {
+   "main": [
+    [
+     {
+      "node": "FB publicar carrusel",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Resumen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "FB publicar carrusel": {
+   "main": [
+    [
+     {
+      "node": "Resumen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Resumen": {
+   "main": [
+    [
+     {
+      "node": "Avisar resultado",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}
