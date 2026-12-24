@@ -2,7 +2,8 @@
  "name": "Pedichat - Publicaciones",
  "settings": {
   "executionOrder": "v1",
-  "timezone": "America/Chihuahua"
+  "timezone": "America/Chihuahua",
+  "saveDataSuccessExecution": "none"
  },
  "nodes": [
   {
@@ -286,12 +287,18 @@
      "parameters": [
       {
        "name": "fields",
-       "value": "instagram_business_account"
+       "value": "name,access_token,instagram_business_account{id,username}"
       }
      ]
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
   },
   {
    "id": "imagenes-para-ig",
@@ -340,7 +347,13 @@
      ]
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
   },
   {
    "id": "esperar-a-meta",
@@ -438,7 +451,13 @@
      ]
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
   },
   {
    "id": "esperar-carrusel",
@@ -482,7 +501,13 @@
      ]
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
   },
   {
    "id": "ig-link",
@@ -509,7 +534,13 @@
      ]
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
   },
   {
    "id": "imagenes-para-fb",
@@ -536,8 +567,7 @@
    "parameters": {
     "method": "POST",
     "url": "https://graph.facebook.com/v23.0/1402318056287108/photos",
-    "authentication": "predefinedCredentialType",
-    "nodeCredentialType": "facebookGraphApi",
+    "authentication": "none",
     "options": {},
     "sendBody": true,
     "contentType": "form-urlencoded",
@@ -554,6 +584,10 @@
       {
        "name": "published",
        "value": "={{ $json.published }}"
+      },
+      {
+       "name": "access_token",
+       "value": "={{ $('Cuenta de Instagram').first().json.access_token }}"
       }
      ]
     }
@@ -618,8 +652,7 @@
    "parameters": {
     "method": "POST",
     "url": "https://graph.facebook.com/v23.0/1402318056287108/feed",
-    "authentication": "predefinedCredentialType",
-    "nodeCredentialType": "facebookGraphApi",
+    "authentication": "none",
     "options": {},
     "sendBody": true,
     "contentType": "form-urlencoded",
@@ -632,6 +665,10 @@
       {
        "name": "attached_media",
        "value": "={{ $json.media }}"
+      },
+      {
+       "name": "access_token",
+       "value": "={{ $('Cuenta de Instagram').first().json.access_token }}"
       }
      ]
     }

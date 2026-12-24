@@ -1,0 +1,134 @@
+{
+ "id": "pedichatConexion",
+ "active": false,
+ "name": "Pedichat - Prueba de conexion (solo lee)",
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "America/Chihuahua",
+  "saveManualExecutions": false,
+  "saveDataSuccessExecution": "none",
+  "saveDataErrorExecution": "none"
+ },
+ "nodes": [
+  {
+   "id": "inicio",
+   "name": "Inicio",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "pagina",
+   "name": "Pagina",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    220,
+    0
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://graph.facebook.com/v23.0/1402318056287108",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": [
+      {
+       "name": "fields",
+       "value": "name,access_token,instagram_business_account{id,username}"
+      }
+     ]
+    }
+   },
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
+  },
+  {
+   "id": "permisos",
+   "name": "Permisos",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    440,
+    0
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "https://graph.facebook.com/v23.0/me/permissions",
+    "authentication": "predefinedCredentialType",
+    "nodeCredentialType": "facebookGraphApi",
+    "options": {},
+    "sendQuery": true,
+    "queryParameters": {
+     "parameters": []
+    }
+   },
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "facebookGraphApi": {
+     "id": "Nr0q2PzwH1FpP5vv",
+     "name": "Facebook Graph account"
+    }
+   }
+  },
+  {
+   "id": "resumen",
+   "name": "Resumen",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    660,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const p=$('Pagina').first().json, q=$input.first().json;return [{json:{RESUMEN:['pagina='+p.name,'ig='+p.instagram_business_account?.username,'igid='+p.instagram_business_account?.id,'tokenPagina='+(p.access_token?'si':'no'),'permisos='+(q.data||[]).map(x=>x.permission+':'+x.status).join(','),'error='+JSON.stringify(p.error||q.error||'').slice(0,300)].join(' | ')}}];"
+   }
+  }
+ ],
+ "connections": {
+  "Inicio": {
+   "main": [
+    [
+     {
+      "node": "Pagina",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Pagina": {
+   "main": [
+    [
+     {
+      "node": "Permisos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Permisos": {
+   "main": [
+    [
+     {
+      "node": "Resumen",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}
